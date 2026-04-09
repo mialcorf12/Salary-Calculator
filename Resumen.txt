@@ -1,0 +1,14 @@
+como salesforce technical architect, necesito construir una interfaz LWC para una calculadora salarial que me permita ingresar un salario bruto, y me calcule el salario neto (en mi bolsillo) despues de deducciones.
+
+parametros entrada: Pais, salario bruto, Pago (mensual/anual), tipo de posicion (Asalariado/Freelance)
+
+Escenarios
+1) Costa Rica Asalariado
+salida: salario neto, ccss, renta (muestrame todos los rangos establecidos y el monto a pagar por ese rango, y al final de estos rangos, muestrame la suma total de renta)
+2) Costa Rica Freelance
+salida: salario neto, estimado ccss como trabajador independiente, renta (muestrame todos los rangos establecidos y el monto a pagar por ese rango, y al final de estos rangos, muestrame la suma total de renta) anual
+
+3) Estados Unidos Freelance
+salida: salario neto, estimado pago renta si estoy registrado como empleado 1099, estimado pago renta si estoy registrado como llc. 
+4) Estados Unidos Asalariado
+salida: salario neto, estimado de seguro social, taxes estimados partiendo como origen vivir en Orlando florida.
