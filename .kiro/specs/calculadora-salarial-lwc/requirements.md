@@ -17,6 +17,12 @@ Este documento define los requisitos para un Lightning Web Component (LWC) que c
 - **LLC**: Limited Liability Company - estructura empresarial en Estados Unidos
 - **Rango_Fiscal**: Tramo de ingresos con una tasa impositiva específica
 - **Frecuencia_Pago**: Periodicidad del salario (mensual o anual)
+- **Salesforce_App**: Aplicación contenedora de Salesforce que agrupa componentes relacionados
+- **Tab**: Pestaña de navegación en Salesforce que permite acceder a un componente o página
+- **Permission_Set**: Conjunto de permisos que controla el acceso a funcionalidades en Salesforce
+- **Home_Page**: Página principal de una aplicación Salesforce donde se pueden visualizar componentes
+- **Información_Rangos**: Datos explicativos sobre los rangos salariales y tasas impositivas aplicadas
+- **Actualización_Automática**: Proceso que refresca los datos de rangos salariales sin intervención manual
 
 ## Requirements
 
@@ -118,9 +124,9 @@ Este documento define los requisitos para un Lightning Web Component (LWC) que c
 3. THE Calculadora_Salarial SHALL validate that all required fields are populated before performing calculations
 4. WHEN validation fails, THE Calculadora_Salarial SHALL display specific error messages indicating which fields need correction
 
-### Requirement 9: Integración con Salesforce
+### Requirement 9: Integración con Salesforce App
 
-**User Story:** Como Salesforce Technical Architect, quiero que el componente se integre correctamente con la plataforma Salesforce, para que pueda ser desplegado y utilizado en cualquier página Lightning.
+**User Story:** Como Salesforce Technical Architect, quiero que el componente esté contenido dentro de una Salesforce App con su tab y permisos configurados, para que los usuarios puedan acceder al LWC desde el home page de la aplicación.
 
 #### Acceptance Criteria
 
@@ -129,6 +135,11 @@ Este documento define los requisitos para un Lightning Web Component (LWC) que c
 3. THE Calculadora_Salarial SHALL be deployable to Salesforce orgs using standard deployment tools
 4. THE Calculadora_Salarial SHALL render correctly in Lightning Experience
 5. THE Calculadora_Salarial SHALL be responsive and work on desktop and mobile devices
+6. THE Salesforce_App SHALL contain the Calculadora_Salarial component
+7. THE Salesforce_App SHALL include a Tab that provides navigation to the Calculadora_Salarial
+8. THE Salesforce_App SHALL have a Permission_Set configured to grant access to the Tab and component
+9. THE Calculadora_Salarial SHALL be displayable on the Home_Page of the Salesforce_App
+10. WHEN a user has the Permission_Set assigned, THE Salesforce_App SHALL allow access to the Calculadora_Salarial Tab
 
 ### Requirement 10: Cálculos Fiscales Precisos
 
@@ -141,3 +152,31 @@ Este documento define los requisitos para un Lightning Web Component (LWC) que c
 3. THE Calculadora_Salarial SHALL apply progressive tax brackets correctly, calculating tax only on income within each bracket
 4. THE Calculadora_Salarial SHALL round currency values to two decimal places
 5. THE Calculadora_Salarial SHALL ensure that Salario_Neto is never negative
+
+### Requirement 11: Visualización de Información de Rangos Salariales
+
+**User Story:** Como Usuario, quiero ver información explicativa sobre los rangos salariales aplicados en renta en la parte inferior del componente, para que pueda entender las tasas impositivas utilizadas en el cálculo.
+
+#### Acceptance Criteria
+
+1. THE Calculadora_Salarial SHALL display an Información_Rangos section at the bottom of the component
+2. THE Información_Rangos SHALL be presented in a text box format
+3. THE Información_Rangos SHALL include the tax brackets and rates for the selected País
+4. THE Información_Rangos SHALL display the date when the tax rate information was last consulted
+5. WHEN País is "Costa Rica", THE Información_Rangos SHALL show Costa Rican tax brackets and CCSS rates
+6. WHEN País is "Estados Unidos", THE Información_Rangos SHALL show US federal tax brackets and Social Security rates
+7. THE Información_Rangos SHALL be clearly labeled and visually separated from the calculation results
+
+### Requirement 12: Actualización Automática de Rangos Salariales
+
+**User Story:** Como Salesforce Technical Architect, quiero que los rangos salariales se actualicen automáticamente una vez al día cuando se usa el LWC, para que los usuarios siempre tengan acceso a información fiscal actualizada sin intervención manual.
+
+#### Acceptance Criteria
+
+1. WHEN the Calculadora_Salarial is loaded, THE Calculadora_Salarial SHALL check the timestamp of the last Actualización_Automática
+2. IF more than 24 hours have passed since the last update, THEN THE Calculadora_Salarial SHALL trigger an Actualización_Automática of tax rate data
+3. THE Actualización_Automática SHALL execute at most once per day
+4. THE Actualización_Automática SHALL update tax brackets and rates for all supported countries
+5. THE Actualización_Automática SHALL update the consultation date displayed in the Información_Rangos section
+6. IF the Actualización_Automática fails, THEN THE Calculadora_Salarial SHALL continue using the existing tax rate data
+7. THE Calculadora_Salarial SHALL log the timestamp of each successful Actualización_Automática
