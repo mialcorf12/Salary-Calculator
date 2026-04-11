@@ -1,0 +1,66 @@
+/* Estilos para la sección de resultados */
+.results-section {
+    background-color: #f3f3f3;
+    border-top: 1px solid #dddbda;
+}
+
+/* Destacar Salario Neto */
+.net-salary-highlight {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 0.25rem;
+}
+
+.net-salary-amount {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #027e46;
+    margin-top: 0.5rem;
+}
+
+.net-salary-amount-small {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #0176d3;
+    margin-top: 0.25rem;
+}
+
+/* Estilos para deducciones */
+.deduction-amount {
+    color: #c23934;
+    font-weight: 600;
+}
+
+/* Sección de información de rangos */
+.info-section {
+    background-color: #fafaf9;
+    border-top: 1px solid #dddbda;
+}
+
+.info-text {
+    white-space: pre-line;
+    font-family: 'Courier New', monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Mensajes de error */
+.slds-notify_alert {
+    border-radius: 0.25rem;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .net-salary-amount {
+        font-size: 2rem;
+    }
+    
+    .net-salary-amount-small {
+        font-size: 1.5rem;
+    }
+}
+
+/* Espaciado adicional para mejor legibilidad */
+.slds-box {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}

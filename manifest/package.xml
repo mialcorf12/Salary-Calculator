@@ -1,36 +1,42 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
-        <members>*</members>
+        <members>SalaryCalculatorController</members>
+        <members>TaxCalculationService</members>
+        <members>TaxDataUpdateService</members>
         <name>ApexClass</name>
     </types>
     <types>
-        <members>*</members>
-        <name>ApexComponent</name>
+        <members>Calculadora_Salarial_App</members>
+        <name>CustomApplication</name>
     </types>
     <types>
-        <members>*</members>
-        <name>ApexPage</name>
+        <members>Tax_Bracket__mdt</members>
+        <name>CustomObject</name>
     </types>
     <types>
-        <members>*</members>
-        <name>ApexTestSuite</name>
+        <members>Tax_Data_Update_Log__c</members>
+        <name>CustomObject</name>
     </types>
     <types>
-        <members>*</members>
-        <name>ApexTrigger</name>
+        <members>Tax_Bracket__mdt.*</members>
+        <name>CustomMetadata</name>
     </types>
     <types>
-        <members>*</members>
-        <name>AuraDefinitionBundle</name>
+        <members>Calculadora_Salarial_Page</members>
+        <name>FlexiPage</name>
     </types>
     <types>
-        <members>*</members>
+        <members>calculadoraSalarial</members>
         <name>LightningComponentBundle</name>
     </types>
     <types>
-        <members>*</members>
-        <name>StaticResource</name>
+        <members>Calculadora_Salarial_Access</members>
+        <name>PermissionSet</name>
     </types>
-    <version>66.0</version>
+    <types>
+        <members>Calculadora_Salarial_Tab</members>
+        <name>CustomTab</name>
+    </types>
+    <version>60.0</version>
 </Package>

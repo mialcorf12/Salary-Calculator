@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>Calculadora_Salarial_App</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <classAccesses>
+        <apexClass>SalaryCalculatorController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>TaxCalculationService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>TaxDataUpdateService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customMetadataTypeAccesses>
+        <name>Tax_Bracket__mdt</name>
+        <enabled>true</enabled>
+    </customMetadataTypeAccesses>
+    <customSettingAccesses>
+        <name>Tax_Data_Update_Log__c</name>
+        <enabled>true</enabled>
+    </customSettingAccesses>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Calculadora Salarial Access</label>
+    <tabSettings>
+        <tab>Calculadora_Salarial_Tab</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>

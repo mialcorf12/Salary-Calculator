@@ -1,0 +1,182 @@
+<template>
+    <lightning-card title="Calculadora Salarial" icon-name="standard:account">
+        
+        <!-- Sección de Inputs -->
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-gutters">
+                
+                <!-- País -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-combobox
+                        name="country"
+                        label="País"
+                        value={country}
+                        placeholder="Seleccione un país"
+                        options={countryOptions}
+                        onchange={handleCountryChange}
+                        required>
+                    </lightning-combobox>
+                </div>
+                
+                <!-- Salario Bruto -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-input
+                        type="number"
+                        name="grossSalary"
+                        label="Salario Bruto"
+                        value={grossSalary}
+                        placeholder="Ingrese su salario"
+                        onchange={handleSalaryChange}
+                        min="0"
+                        step="0.01"
+                        required>
+                    </lightning-input>
+                </div>
+                
+                <!-- Frecuencia de Pago -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-combobox
+                        name="frequency"
+                        label="Frecuencia de Pago"
+                        value={paymentFrequency}
+                        placeholder="Seleccione frecuencia"
+                        options={frequencyOptions}
+                        onchange={handleFrequencyChange}
+                        required>
+                    </lightning-combobox>
+                </div>
+                
+                <!-- Tipo de Posición -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-combobox
+                        name="employmentType"
+                        label="Tipo de Posición"
+                        value={employmentType}
+                        placeholder="Seleccione tipo"
+                        options={employmentTypeOptions}
+                        onchange={handleEmploymentTypeChange}
+                        required>
+                    </lightning-combobox>
+                </div>
+                
+            </div>
+            
+            <!-- Botón Calcular -->
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    variant="brand"
+                    label="Calcular Salario Neto"
+                    onclick={calculateSalary}
+                    disabled={isCalculateDisabled}
+                    class="slds-m-left_x-small">
+                </lightning-button>
+            </div>
+            
+            <!-- Mensaje de Error -->
+            <template if:true={errorMessage}>
+                <div class="slds-m-top_medium">
+                    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                        <span class="slds-assistive-text">Error</span>
+                        <h2>{errorMessage}</h2>
+                    </div>
+                </div>
+            </template>
+        </div>
+        
+        <!-- Sección de Resultados - Cálculo Regular -->
+        <template if:true={isRegularCalculation}>
+            <div class="slds-p-around_medium results-section">
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">Resultados del Cálculo</h2>
+                
+                <!-- Salario Neto Destacado -->
+                <div class="net-salary-highlight slds-box slds-theme_success slds-m-bottom_medium">
+                    <div class="slds-text-heading_small">Salario Neto</div>
+                    <div class="net-salary-amount">{formattedNetSalary}</div>
+                </div>
+                
+                <!-- Desglose de Deducciones -->
+                <div class="slds-box slds-m-bottom_medium">
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">Desglose de Deducciones</h3>
+                    <div class="slds-m-bottom_small">
+                        <strong>Salario Bruto:</strong> {formattedGrossSalary}
+                    </div>
+                    <template for:each={deductionsList} for:item="deduction">
+                        <div key={deduction.name} class="slds-m-bottom_x-small">
+                            <strong>{deduction.name}:</strong> {deduction.description}
+                        </div>
+                    </template>
+                    <div class="slds-m-top_small slds-border_top slds-p-top_small">
+                        <strong>Total Deducciones:</strong> {formattedTotalDeductions}
+                    </div>
+                </div>
+            </div>
+        </template>
+        
+        <!-- Sección de Resultados - USA Freelance (Dos Escenarios) -->
+        <template if:true={isUSAFreelance}>
+            <div class="slds-p-around_medium results-section">
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">Resultados del Cálculo - Comparación de Escenarios</h2>
+                
+                <div class="slds-grid slds-wrap slds-gutters">
+                    
+                    <!-- Escenario 1099 -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <div class="slds-box">
+                            <h3 class="slds-text-heading_small slds-m-bottom_small">Escenario 1099</h3>
+                            
+                            <div class="net-salary-highlight slds-theme_info slds-m-bottom_small">
+                                <div class="slds-text-body_small">Salario Neto</div>
+                                <div class="net-salary-amount-small">{formattedNetSalary1099}</div>
+                            </div>
+                            
+                            <div class="slds-m-top_small">
+                                <strong>Salario Bruto:</strong> {formattedGrossSalary}
+                            </div>
+                            <template for:each={deductions1099List} for:item="deduction">
+                                <div key={deduction.name} class="slds-m-top_x-small">
+                                    <strong>{deduction.name}:</strong> {deduction.description}
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    
+                    <!-- Escenario LLC -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <div class="slds-box">
+                            <h3 class="slds-text-heading_small slds-m-bottom_small">Escenario LLC</h3>
+                            
+                            <div class="net-salary-highlight slds-theme_info slds-m-bottom_small">
+                                <div class="slds-text-body_small">Salario Neto</div>
+                                <div class="net-salary-amount-small">{formattedNetSalaryLLC}</div>
+                            </div>
+                            
+                            <div class="slds-m-top_small">
+                                <strong>Salario Bruto:</strong> {formattedGrossSalary}
+                            </div>
+                            <template for:each={deductionsLLCList} for:item="deduction">
+                                <div key={deduction.name} class="slds-m-top_x-small">
+                                    <strong>{deduction.name}:</strong> {deduction.description}
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </template>
+        
+        <!-- Sección de Información de Rangos -->
+        <template if:true={country}>
+            <div class="slds-p-around_medium info-section">
+                <h2 class="slds-text-heading_small slds-m-bottom_small">Información de Rangos Fiscales</h2>
+                <div class="slds-box slds-box_x-small">
+                    <div class="info-text">{taxBracketInfoText}</div>
+                    <div class="slds-m-top_small slds-text-color_weak">
+                        <strong>Última actualización:</strong> {formattedLastUpdateDate}
+                    </div>
+                </div>
+            </div>
+        </template>
+        
+    </lightning-card>
+</template>
