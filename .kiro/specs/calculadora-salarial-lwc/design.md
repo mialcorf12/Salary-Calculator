@@ -151,14 +151,18 @@ public static CalculationResult calculateCostaRicaEmployee(Decimal grossSalary, 
 ```
 - Calcula deducciones para empleado asalariado en Costa Rica
 - Aplica tasas de CCSS para empleados
-- Calcula renta usando tramos progresivos
+- Calcula renta usando tramos progresivos:
+  - Mensual: 0% hasta ₡929,000 | 10% hasta ₡1,363,000 | 15% hasta ₡2,392,000 | 20% hasta ₡4,783,000 | 25% excedente
+  - Anual: 0% hasta ₡11,148,000 | 10% hasta ₡16,356,000 | 15% hasta ₡28,704,000 | 20% hasta ₡57,396,000 | 25% excedente
 
 ```apex
 public static CalculationResult calculateCostaRicaFreelance(Decimal grossSalary, String frequency)
 ```
 - Calcula deducciones para trabajador independiente en Costa Rica
 - Aplica tasas de CCSS para independientes
-- Calcula renta anual usando tramos progresivos
+- Calcula renta usando tramos progresivos:
+  - Mensual: 0% hasta ₡929,000 | 10% hasta ₡1,363,000 | 15% hasta ₡2,392,000 | 20% hasta ₡4,783,000 | 25% excedente
+  - Anual: 0% hasta ₡11,148,000 | 10% hasta ₡16,356,000 | 15% hasta ₡28,704,000 | 20% hasta ₡57,396,000 | 25% excedente
 
 ```apex
 public static CalculationResult calculateUSAEmployee(Decimal grossSalary, String frequency)
@@ -252,29 +256,126 @@ Almacena los rangos fiscales y tasas impositivas para diferentes países y tipos
 
 **Example Records**:
 
-Costa Rica - Employee - Income Tax:
+Costa Rica - Employee - Income Tax (Monthly):
 ```
-Label: CR_Employee_IncomeTax_Bracket1
+Label: CR_Employee_IncomeTax_Monthly_Bracket1
 Country__c: Costa Rica
 Employment_Type__c: Employee
 Tax_Type__c: Income Tax
 Min_Income__c: 0
-Max_Income__c: 941000
+Max_Income__c: 929000
 Rate__c: 0
-Description__c: Exento
+Description__c: Exento - Menores a ₡929,000 mensuales
 Order__c: 1
 ```
 
 ```
-Label: CR_Employee_IncomeTax_Bracket2
+Label: CR_Employee_IncomeTax_Monthly_Bracket2
 Country__c: Costa Rica
 Employment_Type__c: Employee
 Tax_Type__c: Income Tax
-Min_Income__c: 941001
-Max_Income__c: 1381000
+Min_Income__c: 929001
+Max_Income__c: 1363000
 Rate__c: 10
-Description__c: 10% sobre el exceso de ₡941,000
+Description__c: 10% sobre el exceso de ₡929,000 mensuales
 Order__c: 2
+```
+
+```
+Label: CR_Employee_IncomeTax_Monthly_Bracket3
+Country__c: Costa Rica
+Employment_Type__c: Employee
+Tax_Type__c: Income Tax
+Min_Income__c: 1363001
+Max_Income__c: 2392000
+Rate__c: 15
+Description__c: 15% sobre el exceso de ₡1,363,000 mensuales
+Order__c: 3
+```
+
+```
+Label: CR_Employee_IncomeTax_Monthly_Bracket4
+Country__c: Costa Rica
+Employment_Type__c: Employee
+Tax_Type__c: Income Tax
+Min_Income__c: 2392001
+Max_Income__c: 4783000
+Rate__c: 20
+Description__c: 20% sobre el exceso de ₡2,392,000 mensuales
+Order__c: 4
+```
+
+```
+Label: CR_Employee_IncomeTax_Monthly_Bracket5
+Country__c: Costa Rica
+Employment_Type__c: Employee
+Tax_Type__c: Income Tax
+Min_Income__c: 4783001
+Max_Income__c: null
+Rate__c: 25
+Description__c: 25% sobre el exceso de ₡4,783,000 mensuales
+Order__c: 5
+```
+
+Costa Rica - Employee - Income Tax (Annual):
+```
+Label: CR_Employee_IncomeTax_Annual_Bracket1
+Country__c: Costa Rica
+Employment_Type__c: Employee
+Tax_Type__c: Income Tax
+Min_Income__c: 0
+Max_Income__c: 11148000
+Rate__c: 0
+Description__c: Exento - Menores a ₡11,148,000 anuales
+Order__c: 1
+```
+
+```
+Label: CR_Employee_IncomeTax_Annual_Bracket2
+Country__c: Costa Rica
+Employment_Type__c: Employee
+Tax_Type__c: Income Tax
+Min_Income__c: 11148001
+Max_Income__c: 16356000
+Rate__c: 10
+Description__c: 10% sobre el exceso de ₡11,148,000 anuales
+Order__c: 2
+```
+
+```
+Label: CR_Employee_IncomeTax_Annual_Bracket3
+Country__c: Costa Rica
+Employment_Type__c: Employee
+Tax_Type__c: Income Tax
+Min_Income__c: 16356001
+Max_Income__c: 28704000
+Rate__c: 15
+Description__c: 15% sobre el exceso de ₡16,356,000 anuales
+Order__c: 3
+```
+
+```
+Label: CR_Employee_IncomeTax_Annual_Bracket4
+Country__c: Costa Rica
+Employment_Type__c: Employee
+Tax_Type__c: Income Tax
+Min_Income__c: 28704001
+Max_Income__c: 57396000
+Rate__c: 20
+Description__c: 20% sobre el exceso de ₡28,704,000 anuales
+Order__c: 4
+```
+
+```
+Label: CR_Employee_IncomeTax_Annual_Bracket5
+Country__c: Costa Rica
+Employment_Type__c: Employee
+Tax_Type__c: Income Tax
+Min_Income__c: 57396001
+Max_Income__c: null
+Rate__c: 25
+Description__c: 25% sobre el exceso de ₡57,396,000 anuales
+Order__c: 5
 ```
 
 ### Custom Setting: Tax_Data_Update_Log__c

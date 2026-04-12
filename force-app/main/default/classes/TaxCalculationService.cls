@@ -78,10 +78,10 @@ public with sharing class TaxCalculationService {
         
         result.grossSalary = monthlySalary;
         
-        // Calcular CCSS (9.17% para empleados)
-        Decimal ccssRate = 0.0917;
+        // Calcular CCSS (10.67% para empleados: 9% + 1% + 0.67%)
+        Decimal ccssRate = 0.1067;
         Decimal ccssDeduction = monthlySalary * ccssRate;
-        result.deductions.add(new DeductionItem('CCSS', ccssDeduction, 'Caja Costarricense de Seguro Social (9.17%)'));
+        result.deductions.add(new DeductionItem('CCSS', ccssDeduction, 'Caja Costarricense de Seguro Social (10.67%)'));
         
         // Calcular renta usando tramos progresivos
         Decimal incomeTax = calculateProgressiveTax(annualSalary, 'Costa Rica', 'Employee');

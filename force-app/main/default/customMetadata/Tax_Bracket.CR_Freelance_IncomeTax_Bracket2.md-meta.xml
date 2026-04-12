@@ -16,11 +16,11 @@
     </values>
     <values>
         <field>Min_Income__c</field>
-        <value xsi:type="xsd:double">5292001</value>
+        <value xsi:type="xsd:double">11148001</value>
     </values>
     <values>
         <field>Max_Income__c</field>
-        <value xsi:type="xsd:double">7896000</value>
+        <value xsi:type="xsd:double">16356000</value>
     </values>
     <values>
         <field>Rate__c</field>
@@ -28,7 +28,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">10% sobre el exceso de ₡5,292,000</value>
+        <value xsi:type="xsd:string">10% sobre el exceso de ₡11,148,000 anuales</value>
     </values>
     <values>
         <field>Order__c</field>

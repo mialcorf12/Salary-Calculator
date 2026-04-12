@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Max_Income__c</field>
-        <value xsi:type="xsd:double">941000</value>
+        <value xsi:type="xsd:double">11148000</value>
     </values>
     <values>
         <field>Rate__c</field>
@@ -28,7 +28,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Exento</value>
+        <value xsi:type="xsd:string">Exento - Menores a ₡11,148,000 anuales</value>
     </values>
     <values>
         <field>Order__c</field>

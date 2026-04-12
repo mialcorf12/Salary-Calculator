@@ -90,23 +90,38 @@
                 
                 <!-- Salario Neto Destacado -->
                 <div class="net-salary-highlight slds-box slds-theme_success slds-m-bottom_medium">
-                    <div class="slds-text-heading_small">Salario Neto</div>
+                    <div class="slds-text-heading_small">Salario Neto Mensual</div>
                     <div class="net-salary-amount">{formattedNetSalary}</div>
                 </div>
                 
                 <!-- Desglose de Deducciones -->
-                <div class="slds-box slds-m-bottom_medium">
-                    <h3 class="slds-text-heading_small slds-m-bottom_small">Desglose de Deducciones</h3>
-                    <div class="slds-m-bottom_small">
-                        <strong>Salario Bruto:</strong> {formattedGrossSalary}
+<div class="slds-box slds-m-bottom_medium">
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">Desglose de Deducciones (Mensual)</h3>
+                    <div class="slds-m-bottom_small slds-grid">
+                        <div class="slds-col slds-size_1-of-2">
+                            <strong>Salario Bruto:</strong>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                            {formattedGrossSalary}
+                        </div>
                     </div>
                     <template for:each={deductionsList} for:item="deduction">
-                        <div key={deduction.name} class="slds-m-bottom_x-small">
-                            <strong>{deduction.name}:</strong> {deduction.description}
+                        <div key={deduction.name} class="slds-m-bottom_x-small slds-grid">
+                            <div class="slds-col slds-size_1-of-2">
+                                <strong>{deduction.name}:</strong> {deduction.description}
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                -{deduction.formattedAmount}
+                            </div>
                         </div>
                     </template>
-                    <div class="slds-m-top_small slds-border_top slds-p-top_small">
-                        <strong>Total Deducciones:</strong> {formattedTotalDeductions}
+                    <div class="slds-m-top_small slds-border_top slds-p-top_small slds-grid">
+                        <div class="slds-col slds-size_1-of-2">
+                            <strong>Total Deducciones:</strong>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                            {formattedTotalDeductions}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -122,19 +137,29 @@
                     <!-- Escenario 1099 -->
                     <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
                         <div class="slds-box">
-                            <h3 class="slds-text-heading_small slds-m-bottom_small">Escenario 1099</h3>
+                            <h3 class="slds-text-heading_small slds-m-bottom_small">Escenario 1099 (Mensual)</h3>
                             
                             <div class="net-salary-highlight slds-theme_info slds-m-bottom_small">
                                 <div class="slds-text-body_small">Salario Neto</div>
                                 <div class="net-salary-amount-small">{formattedNetSalary1099}</div>
                             </div>
                             
-                            <div class="slds-m-top_small">
-                                <strong>Salario Bruto:</strong> {formattedGrossSalary}
+                            <div class="slds-m-top_small slds-grid">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <strong>Salario Bruto:</strong>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                    {formattedGrossSalary}
+                                </div>
                             </div>
                             <template for:each={deductions1099List} for:item="deduction">
-                                <div key={deduction.name} class="slds-m-top_x-small">
-                                    <strong>{deduction.name}:</strong> {deduction.description}
+                                <div key={deduction.name} class="slds-m-top_x-small slds-grid">
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <strong>{deduction.name}:</strong> {deduction.description}
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                        -{deduction.formattedAmount}
+                                    </div>
                                 </div>
                             </template>
                         </div>
@@ -143,19 +168,29 @@
                     <!-- Escenario LLC -->
                     <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
                         <div class="slds-box">
-                            <h3 class="slds-text-heading_small slds-m-bottom_small">Escenario LLC</h3>
+                            <h3 class="slds-text-heading_small slds-m-bottom_small">Escenario LLC (Mensual)</h3>
                             
                             <div class="net-salary-highlight slds-theme_info slds-m-bottom_small">
                                 <div class="slds-text-body_small">Salario Neto</div>
                                 <div class="net-salary-amount-small">{formattedNetSalaryLLC}</div>
                             </div>
                             
-                            <div class="slds-m-top_small">
-                                <strong>Salario Bruto:</strong> {formattedGrossSalary}
+                            <div class="slds-m-top_small slds-grid">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <strong>Salario Bruto:</strong>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                    {formattedGrossSalary}
+                                </div>
                             </div>
                             <template for:each={deductionsLLCList} for:item="deduction">
-                                <div key={deduction.name} class="slds-m-top_x-small">
-                                    <strong>{deduction.name}:</strong> {deduction.description}
+                                <div key={deduction.name} class="slds-m-top_x-small slds-grid">
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <strong>{deduction.name}:</strong> {deduction.description}
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                        -{deduction.formattedAmount}
+                                    </div>
                                 </div>
                             </template>
                         </div>
@@ -168,9 +203,30 @@
         <!-- Sección de Información de Rangos -->
         <template if:true={country}>
             <div class="slds-p-around_medium info-section">
-                <h2 class="slds-text-heading_small slds-m-bottom_small">Información de Rangos Fiscales</h2>
+                <h2 class="slds-text-heading_small slds-m-bottom_small">Información de Rangos Fiscales {frequencyNote}</h2>
                 <div class="slds-box slds-box_x-small">
-                    <div class="info-text">{taxBracketInfoText}</div>
+                    <template if:true={hasResults}>
+                        <template for:each={taxBracketInfoFormatted} for:item="taxTypeGroup">
+                            <div key={taxTypeGroup.taxType} class="slds-m-bottom_medium">
+                                <h3 class="slds-text-heading_x-small slds-m-bottom_x-small"><strong>{taxTypeGroup.taxType}:</strong></h3>
+                                <template for:each={taxTypeGroup.brackets} for:item="bracket">
+                                    <div key={bracket.description} class="slds-m-bottom_xx-small slds-grid">
+                                        <div class="slds-col slds-size_2-of-3">
+                                            {bracket.description} - Tasa: {bracket.rate}%
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-3 slds-text-align_right">
+                                            <template if:true={bracket.calculatedAmount}>
+                                                -{bracket.calculatedAmount}
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </template>
+                    <template if:false={hasResults}>
+                        <div>{taxBracketInfoText}</div>
+                    </template>
                     <div class="slds-m-top_small slds-text-color_weak">
                         <strong>Última actualización:</strong> {formattedLastUpdateDate}
                     </div>

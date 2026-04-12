@@ -21,8 +21,12 @@ La implementación sigue una arquitectura modular con Custom Metadata Types para
     - _Requirements: 12.7_
   
   - [x] 1.3 Crear registros de Custom Metadata para rangos fiscales
-    - Crear registros para Costa Rica Employee (Income Tax y CCSS)
-    - Crear registros para Costa Rica Freelance (Income Tax y CCSS)
+    - Crear registros para Costa Rica Employee (Income Tax y CCSS):
+      - Mensual: 0% hasta ₡929,000 | 10% hasta ₡1,363,000 | 15% hasta ₡2,392,000 | 20% hasta ₡4,783,000 | 25% excedente
+      - Anual: 0% hasta ₡11,148,000 | 10% hasta ₡16,356,000 | 15% hasta ₡28,704,000 | 20% hasta ₡57,396,000 | 25% excedente
+    - Crear registros para Costa Rica Freelance (Income Tax y CCSS):
+      - Mensual: 0% hasta ₡929,000 | 10% hasta ₡1,363,000 | 15% hasta ₡2,392,000 | 20% hasta ₡4,783,000 | 25% excedente
+      - Anual: 0% hasta ₡11,148,000 | 10% hasta ₡16,356,000 | 15% hasta ₡28,704,000 | 20% hasta ₡57,396,000 | 25% excedente
     - Crear registros para USA Employee (Federal Tax, Social Security, Medicare)
     - Crear registros para USA Freelance (Self-Employment Tax, Corporate Tax)
     - _Requirements: 10.1, 10.2, 10.3_
@@ -37,7 +41,9 @@ La implementación sigue una arquitectura modular con Custom Metadata Types para
   
   - [ ] 2.2 Implementar método calculateCostaRicaEmployee
     - Implementar cálculo de CCSS para empleados costarricenses
-    - Implementar cálculo de renta usando tramos progresivos
+    - Implementar cálculo de renta usando tramos progresivos:
+      - Mensual: 0% hasta ₡929,000 | 10% hasta ₡1,363,000 | 15% hasta ₡2,392,000 | 20% hasta ₡4,783,000 | 25% excedente
+      - Anual: 0% hasta ₡11,148,000 | 10% hasta ₡16,356,000 | 15% hasta ₡28,704,000 | 20% hasta ₡57,396,000 | 25% excedente
     - Calcular salario neto y generar desglose detallado
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6_
   
@@ -51,7 +57,9 @@ La implementación sigue una arquitectura modular con Custom Metadata Types para
   
   - [ ] 2.5 Implementar método calculateCostaRicaFreelance
     - Implementar cálculo de CCSS para trabajadores independientes
-    - Implementar cálculo de renta anual usando tramos progresivos
+    - Implementar cálculo de renta usando tramos progresivos:
+      - Mensual: 0% hasta ₡929,000 | 10% hasta ₡1,363,000 | 15% hasta ₡2,392,000 | 20% hasta ₡4,783,000 | 25% excedente
+      - Anual: 0% hasta ₡11,148,000 | 10% hasta ₡16,356,000 | 15% hasta ₡28,704,000 | 20% hasta ₡57,396,000 | 25% excedente
     - Calcular salario neto y generar desglose detallado
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
   

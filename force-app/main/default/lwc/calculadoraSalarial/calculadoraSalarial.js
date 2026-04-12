@@ -209,15 +209,34 @@ export default class CalculadoraSalarial extends LightningElement {
     }
     
     get deductionsList() {
-        return this.calculationResults?.deductions || [];
+        const deductions = this.calculationResults?.deductions || [];
+        return deductions.map(deduction => ({
+            ...deduction,
+            formattedAmount: this.formatCurrency(deduction.amount)
+        }));
     }
     
     get deductions1099List() {
-        return this.calculationResults?.deductions1099 || [];
+        const deductions = this.calculationResults?.deductions1099 || [];
+        return deductions.map(deduction => ({
+            ...deduction,
+            formattedAmount: this.formatCurrency(deduction.amount)
+        }));
     }
     
     get deductionsLLCList() {
-        return this.calculationResults?.deductionsLLC || [];
+        const deductions = this.calculationResults?.deductionsLLC || [];
+        return deductions.map(deduction => ({
+            ...deduction,
+            formattedAmount: this.formatCurrency(deduction.amount)
+        }));
+    }
+    
+    get frequencyNote() {
+        if (!this.hasResults) {
+            return '';
+        }
+        return this.paymentFrequency === 'Mensual' ? '(Mensual)' : '(Anual)';
     }
     
     get formattedLastUpdateDate() {
@@ -260,5 +279,86 @@ export default class CalculadoraSalarial extends LightningElement {
         });
         
         return infoText;
+    }
+    
+    get taxBracketInfoFormatted() {
+        if (!this.taxBracketInfo || this.taxBracketInfo.length === 0 || !this.hasResults) {
+            return [];
+        }
+        
+        // Obtener el salario anual para los cálculos
+        const salary = parseFloat(this.grossSalary);
+        const annualSalary = this.paymentFrequency === 'Mensual' ? salary * 12 : salary;
+        const monthlySalary = this.paymentFrequency === 'Anual' ? salary / 12 : salary;
+        
+        // Agrupar por tipo de impuesto
+        const groupedByTaxType = {};
+        this.taxBracketInfo.forEach(bracket => {
+            if (!groupedByTaxType[bracket.taxType]) {
+                groupedByTaxType[bracket.taxType] = [];
+            }
+            groupedByTaxType[bracket.taxType].push(bracket);
+        });
+        
+        // Formatear cada grupo con montos calculados
+        const formatted = [];
+        Object.keys(groupedByTaxType).forEach(taxType => {
+            const brackets = groupedByTaxType[taxType].map(bracket => {
+                let calculatedAmount = null;
+                
+                // Calcular el monto para este rango
+                if (taxType === 'Income Tax') {
+                    // Para impuesto sobre la renta, calcular el monto del rango (ANUAL)
+                    const minIncome = bracket.minIncome || 0;
+                    const maxIncome = bracket.maxIncome;
+                    const rate = (bracket.rate || 0) / 100;
+                    
+                    let taxableAmount = 0;
+                    if (annualSalary > minIncome) {
+                        if (maxIncome === null || maxIncome === undefined) {
+                            // Último rango sin límite superior
+                            taxableAmount = annualSalary - minIncome;
+                        } else if (annualSalary > maxIncome) {
+                            // Ingreso excede este rango
+                            taxableAmount = maxIncome - minIncome;
+                        } else {
+                            // Ingreso cae dentro de este rango
+                            taxableAmount = annualSalary - minIncome;
+                        }
+                        
+                        const taxAmount = taxableAmount * rate;
+                        // Mostrar el monto ANUAL (sin dividir entre 12)
+                        calculatedAmount = this.formatCurrency(taxAmount);
+                    }
+                } else if (taxType === 'CCSS' || taxType === 'Social Security') {
+                    // Para CCSS o Social Security, calcular sobre el salario ANUAL
+                    const rate = (bracket.rate || 0) / 100;
+                    let baseAmount = annualSalary;
+                    
+                    // Para Social Security, aplicar límite si existe
+                    if (taxType === 'Social Security' && bracket.maxIncome) {
+                        const annualLimit = bracket.maxIncome;
+                        baseAmount = Math.min(annualSalary, annualLimit);
+                    }
+                    
+                    const amount = baseAmount * rate;
+                    // Mostrar el monto ANUAL (sin dividir entre 12)
+                    calculatedAmount = this.formatCurrency(amount);
+                }
+                
+                return {
+                    description: bracket.description,
+                    rate: bracket.rate,
+                    calculatedAmount: calculatedAmount
+                };
+            });
+            
+            formatted.push({
+                taxType: taxType,
+                brackets: brackets
+            });
+        });
+        
+        return formatted;
     }
 }

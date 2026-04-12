@@ -16,7 +16,7 @@
     </values>
     <values>
         <field>Min_Income__c</field>
-        <value xsi:type="xsd:double">26352001</value>
+        <value xsi:type="xsd:double">57396001</value>
     </values>
     <values>
         <field>Rate__c</field>
@@ -24,7 +24,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">25% sobre el exceso de ₡26,352,000</value>
+        <value xsi:type="xsd:string">25% sobre el exceso de ₡57,396,000 anuales</value>
     </values>
     <values>
         <field>Order__c</field>

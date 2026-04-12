@@ -46,11 +46,22 @@ Este documento define los requisitos para un Lightning Web Component (LWC) que c
 #### Acceptance Criteria
 
 1. WHEN País is "Costa Rica" AND Tipo de Posición is "Asalariado", THE Calculadora_Salarial SHALL calculate CCSS deduction based on Costa Rican employee contribution rates
-2. WHEN País is "Costa Rica" AND Tipo de Posición is "Asalariado", THE Calculadora_Salarial SHALL calculate Renta using Costa Rican progressive tax brackets
-3. THE Calculadora_Salarial SHALL display each Rango_Fiscal with its corresponding tax amount
-4. THE Calculadora_Salarial SHALL display the total Renta as the sum of all Rango_Fiscal amounts
-5. THE Calculadora_Salarial SHALL calculate Salario_Neto as Salario_Bruto minus CCSS minus total Renta
-6. THE Calculadora_Salarial SHALL display Salario_Neto, CCSS deduction, and itemized Renta breakdown
+2. WHEN País is "Costa Rica" AND Tipo de Posición is "Asalariado" AND Frecuencia_Pago is "Mensual", THE Calculadora_Salarial SHALL calculate Renta using the following progressive tax brackets:
+   - Menores a ₡929,000 mensuales: Tasa 0%
+   - Excedente de ₡929,000 y hasta ₡1,363,000 mensuales: Tasa 10%
+   - Excedente de ₡1,363,000 y hasta ₡2,392,000 mensuales: Tasa 15%
+   - Excedente de ₡2,392,000 y hasta ₡4,783,000 mensuales: Tasa 20%
+   - Excedente de ₡4,783,000 mensuales: Tasa 25%
+3. WHEN País is "Costa Rica" AND Tipo de Posición is "Asalariado" AND Frecuencia_Pago is "Anual", THE Calculadora_Salarial SHALL calculate Renta using the following progressive tax brackets:
+   - Menores a ₡11,148,000 anuales: Tasa 0%
+   - Excedente de ₡11,148,000 y hasta ₡16,356,000 anuales: Tasa 10%
+   - Excedente de ₡16,356,000 y hasta ₡28,704,000 anuales: Tasa 15%
+   - Excedente de ₡28,704,000 y hasta ₡57,396,000 anuales: Tasa 20%
+   - Excedente de ₡57,396,000 anuales: Tasa 25%
+4. THE Calculadora_Salarial SHALL display each Rango_Fiscal with its corresponding tax amount
+5. THE Calculadora_Salarial SHALL display the total Renta as the sum of all Rango_Fiscal amounts
+6. THE Calculadora_Salarial SHALL calculate Salario_Neto as Salario_Bruto minus CCSS minus total Renta
+7. THE Calculadora_Salarial SHALL display Salario_Neto, CCSS deduction, and itemized Renta breakdown
 
 ### Requirement 3: Cálculo para Costa Rica - Freelance
 
@@ -59,11 +70,22 @@ Este documento define los requisitos para un Lightning Web Component (LWC) que c
 #### Acceptance Criteria
 
 1. WHEN País is "Costa Rica" AND Tipo de Posición is "Freelance", THE Calculadora_Salarial SHALL estimate CCSS contribution using independent worker rates
-2. WHEN País is "Costa Rica" AND Tipo de Posición is "Freelance", THE Calculadora_Salarial SHALL calculate annual Renta using Costa Rican progressive tax brackets
-3. THE Calculadora_Salarial SHALL display each Rango_Fiscal with its corresponding annual tax amount
-4. THE Calculadora_Salarial SHALL display the total annual Renta as the sum of all Rango_Fiscal amounts
-5. THE Calculadora_Salarial SHALL calculate Salario_Neto as Salario_Bruto minus estimated CCSS minus Renta
-6. THE Calculadora_Salarial SHALL display Salario_Neto, estimated CCSS, and itemized annual Renta breakdown
+2. WHEN País is "Costa Rica" AND Tipo de Posición is "Freelance" AND Frecuencia_Pago is "Mensual", THE Calculadora_Salarial SHALL calculate Renta using the following progressive tax brackets:
+   - Menores a ₡929,000 mensuales: Tasa 0%
+   - Excedente de ₡929,000 y hasta ₡1,363,000 mensuales: Tasa 10%
+   - Excedente de ₡1,363,000 y hasta ₡2,392,000 mensuales: Tasa 15%
+   - Excedente de ₡2,392,000 y hasta ₡4,783,000 mensuales: Tasa 20%
+   - Excedente de ₡4,783,000 mensuales: Tasa 25%
+3. WHEN País is "Costa Rica" AND Tipo de Posición is "Freelance" AND Frecuencia_Pago is "Anual", THE Calculadora_Salarial SHALL calculate Renta using the following progressive tax brackets:
+   - Menores a ₡11,148,000 anuales: Tasa 0%
+   - Excedente de ₡11,148,000 y hasta ₡16,356,000 anuales: Tasa 10%
+   - Excedente de ₡16,356,000 y hasta ₡28,704,000 anuales: Tasa 15%
+   - Excedente de ₡28,704,000 y hasta ₡57,396,000 anuales: Tasa 20%
+   - Excedente de ₡57,396,000 anuales: Tasa 25%
+4. THE Calculadora_Salarial SHALL display each Rango_Fiscal with its corresponding tax amount
+5. THE Calculadora_Salarial SHALL display the total Renta as the sum of all Rango_Fiscal amounts
+6. THE Calculadora_Salarial SHALL calculate Salario_Neto as Salario_Bruto minus estimated CCSS minus Renta
+7. THE Calculadora_Salarial SHALL display Salario_Neto, estimated CCSS, and itemized Renta breakdown
 
 ### Requirement 4: Cálculo para Estados Unidos - Freelance
 
